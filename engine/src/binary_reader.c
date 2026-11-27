@@ -1,5 +1,4 @@
 # include "../include/binary_reader.h"
-#include <stdio.h>
 
 int mb_file_open(const char* path)
 {
@@ -23,30 +22,25 @@ ssize_t mb_file_read(int fd, void *buffer, size_t count)
 
 off_t mb_file_size(int fd)
 {
+  struct stat statbuf;
 
+  if (fstat(fd, &statbuf) == MB_Error)
+    return (MB_Error);
+
+  return (statbuf.st_size);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-int main(void)
+off_t mb_file_seek(int fd, off_t offset, int whence)
 {
-  char buff[16];
+  off_t n;
 
-  int fd = mb_file_open("hello");
-  mb_file_read(fd, buff, 16);
-  
-  for (int i = 0; i < 16; i++)
-    printf("%2x ",(unsigned char)buff[i]);
-  return 0;
+  n = lseek(fd, offset, whence);
+  if (n == MB_Error)
+    return (MB_Error);
+  return (n);
+}
+
+int mb_file_close(int fd)
+{
+  return (close(fd));
 }
