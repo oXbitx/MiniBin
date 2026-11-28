@@ -4,12 +4,16 @@
 # define MB_EOF 0
 # define MB_ERROR -1
 
+# define MB_SUCCESS 1
+# define MB_FAILD 0
+
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <stdio.h>
 
 int mb_file_open(const char* path);
 ssize_t mb_file_read(int fd, void *buffer, size_t count);

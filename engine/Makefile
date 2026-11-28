@@ -7,6 +7,7 @@ INCLUDES = -I include
 
 SRCS = src/binary_reader.c\
 			 src/detector.c\
+			 src/elf_parser.c\
 			 tests/main.c
 
 all: 
